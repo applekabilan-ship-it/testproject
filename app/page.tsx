@@ -18,7 +18,7 @@ export default function Home(){
  queueMicrotask(()=>{try{setSaved(JSON.parse(localStorage.getItem("namma.saved")||"[]"))}catch{}})
  async function refresh(){
  try{
- const data=await (await fetch("/api/news")).json();
+ const data=await (await fetch(process.env.NEXT_PUBLIC_FEED_URL || "/api/news")).json();
  if(!data.length)throw Error();
  setNews(data);message("");
  }catch{message("Couldn’t refresh headlines. Showing available stories.")}
